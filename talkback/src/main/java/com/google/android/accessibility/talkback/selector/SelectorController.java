@@ -3878,10 +3878,10 @@ public class SelectorController implements UserInputEventListener {
    */
   private void scrollForwardBackward(EventId eventId, boolean isNext) {
     if (pageScroller != null) {
-      pageScroller.scroll(eventId, /* forward= */ !isNext);
+      pageScroller.scroll(eventId, isNext);
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.focusDirection(isNext ? PREVIOUS_PAGE : NEXT_PAGE));
+    pipeline.returnFeedback(eventId, Feedback.focusDirection(isNext ? NEXT_PAGE : PREVIOUS_PAGE));
   }
 
   /** Stops a swipe that the Scroll reading control has waiting, such as when a key is pressed. */
